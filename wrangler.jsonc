@@ -1,0 +1,49 @@
+{
+	"name": "heartoffoodies-voice-agent",
+	"main": "worker/index.js",
+	"compatibility_date": "2025-06-01",
+	"compatibility_flags": [
+		"nodejs_compat"
+	],
+	// D1 database (orders, call logs)
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "heartoffoodies-db",
+			"database_id": "832e2bd7-888c-46b2-b4e4-ff93ba0aa4dc"
+		}
+	],
+	// KV namespace — live call state, Google OAuth token cache, Stripe session lookup
+	"kv_namespaces": [
+		{
+			"binding": "CALL_STATE",
+			"id": "82e798e7bf6a46e48fb33c6d0324f40a",
+			"remote": true
+		}
+	],
+	"vars": {
+		"ENVIRONMENT": "production",
+		"MENU_SHEET_ID": "1j-hHHd1OTKEOMEgkqlJLHQygyvjqP7pJgDo7I0ILrB0",
+		"MENU_SHEET_NAME": "Menu",
+		"OPS_SHEET_ID": "12iGXeFTaasu9AXiSy740gRcTYnuxSfxAlo5fj3QJW0M",
+		"OPS_SHEET_NAME": "Sheet1",
+		"DEFAULT_PRINTER_ID": "75303492",
+		"WORKER_URL": "https://heartoffoodies-voice-agent.agarwalsomya224.workers.dev",
+		"OUTBOUND_SHEET_ID": "1b66vRiXIY6Q_d4d4W-EVWOcqyXSh1aX7FexD8XgQU10",
+		"OUTBOUND_SHEET_NAME": "Sheet1"
+	},
+	// Polls OUTBOUND_SHEET_ID every minute for Status="Start" rows and places the call
+	"triggers": {
+		"crons": ["* * * * *"]
+	}
+	// Secrets — set via: wrangler secret put <NAME>
+	// TWILIO_ACCOUNT_SID
+	// TWILIO_AUTH_TOKEN
+	// TWILIO_PHONE_NUMBER
+	// OPENAI_API_KEY
+	// STRIPE_SECRET_KEY
+	// PRINTNODE_API_KEY
+	// GOOGLE_SERVICE_ACCOUNT_EMAIL
+	// GOOGLE_PRIVATE_KEY   -- paste the full PEM, including BEGIN/END lines
+	// INTERNAL_API_KEY     -- your own secret string; required as X-API-Key header to trigger /api/call/outbound
+}
